@@ -22,7 +22,10 @@ public class SecurityConfig {
 	public SecurityFilterChain security(HttpSecurity http ) throws Exception {
 		
 		return http.csrf(customizer -> customizer.disable())
-					.authorizeHttpRequests(request -> request.anyRequest().authenticated())
+					.authorizeHttpRequests(request -> request
+										   .requestMatchers("register")
+										   .permitAll()
+										   .anyRequest().authenticated())
 					.formLogin(Customizer.withDefaults())
 					.httpBasic(Customizer.withDefaults())
 					.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
